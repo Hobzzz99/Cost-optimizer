@@ -38,7 +38,7 @@ resources, forecasts the monthly bill, and emails weekly savings tips.
 | CloudWatch, X-Ray, AWS Budgets | dashboard, alarms, tracing, budget alert | monitoring |
 | Cost Explorer API | billing data and forecast | SaaS API |
 
-Deployment model: **public cloud**, region `eu-north-1` (Stockholm). The scanner checks `eu-north-1` and `us-east-1`; Cost Explorer and Budgets are global.
+Deployment model: **public cloud**, region `eu-north-1` (Stockholm). The scanner checks `eu-north-1` (the account's organization policy denies other regions; add more in `scan_regions` if your account allows them). Cost Explorer and Budgets are global.
 
 ## Repository layout
 

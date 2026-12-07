@@ -23,7 +23,7 @@ variable "admin_email" {
 variable "scan_regions" {
   description = "Regions the scanner checks for idle resources."
   type        = list(string)
-  default     = ["eu-north-1", "us-east-1"]
+  default     = ["eu-north-1"] # the account's organization policy (SCP) denies other regions
 }
 
 variable "monthly_budget" {
