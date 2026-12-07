@@ -4,9 +4,12 @@ Description: >
   IAM role that GitHub Actions assumes through OIDC (no access keys stored anywhere).
 
 Parameters:
-  GitHubRepo:
+  GitHubOwner:
     Type: String
-    Description: owner/repository, for example my-team/cloud-cost-optimizer
+    Description: GitHub user or organisation that owns the repository, for example Hobzzz99
+  GitHubRepoName:
+    Type: String
+    Description: Repository name, for example Cost-optimizer
   CreateOidcProvider:
     Type: String
     AllowedValues: ["true", "false"]
@@ -59,8 +62,13 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                # Only the main branch of this one repository can deploy
-                token.actions.githubusercontent.com:sub: !Sub "repo:${GitHubRepo}:ref:refs/heads/main"
+              # Only the "production" environment of this one repository can deploy.
+              # GitHub sends either the classic subject or one with immutable IDs
+              # (repo:owner@<id>/name@<id>:environment:production); both are accepted.
+              StringLike:
+                token.actions.githubusercontent.com:sub:
+                  - !Sub "repo:${GitHubOwner}/${GitHubRepoName}:environment:production"
+                  - !Sub "repo:${GitHubOwner}@*/${GitHubRepoName}@*:environment:production"
       Policies:
         - PolicyName: deploy-cost-optimizer
           PolicyDocument:
@@ -140,6 +148,17 @@ Resources:
                 Condition:
                   StringEquals:
                     kms:ViaService: dynamodb.eu-north-1.amazonaws.com
+              - Sid: EncryptedEbsWithAwsManagedKey
+                Effect: Allow
+                Action:
+                  - kms:CreateGrant
+                  - kms:Decrypt
+                  - kms:GenerateDataKeyWithoutPlaintext
+                  - kms:ReEncrypt*
+                Resource: "*"
+                Condition:
+                  StringEquals:
+                    kms:ViaService: ec2.eu-north-1.amazonaws.com
               - Sid: DemoWasteResources
                 Effect: Allow
                 Action:

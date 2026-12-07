@@ -59,7 +59,7 @@ You need an AWS account (Free plan is enough) and this repository on GitHub.
 
 1. In the AWS console, switch to **eu-north-1 (Stockholm)**, open **CloudFormation → Create stack → Upload a template file**,
    choose `bootstrap/bootstrap.yaml`.
-2. Stack name `costopt-bootstrap`. Parameter `GitHubRepo` = `owner/repo` of this repository.
+2. Stack name `costopt-bootstrap`. Parameters `GitHubOwner` (e.g. `Hobzzz99`) and `GitHubRepoName` (e.g. `Cost-optimizer`).
    Leave `CreateOidcProvider = true` unless the account already has a GitHub OIDC provider.
 3. Tick "I acknowledge that AWS CloudFormation might create IAM resources" and create.
 4. From the stack's **Outputs** copy `StateBucketName` and `DeployRoleArn`.
