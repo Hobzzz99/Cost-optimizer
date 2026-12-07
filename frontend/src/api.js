@@ -14,10 +14,13 @@ async function call(method, path) {
     window.location.replace("/");
     throw new ApiError(401, "Please sign in again.");
   }
-  const res = await fetch(`/api${path}`, {
-    method,
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const send = () => fetch(`/api${path}`, { method, headers: { Authorization: `Bearer ${token}` } });
+  let res = await send();
+  // 503 = Lambda briefly throttled at its concurrency limit: retry once after a short, jittered pause.
+  if (res.status === 503) {
+    await new Promise((r) => setTimeout(r, 300 + Math.random() * 500));
+    res = await send();
+  }
   const body = await res.json().catch(() => ({}));
   if (res.status === 401) {
     clearSession();
