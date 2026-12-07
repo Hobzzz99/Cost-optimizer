@@ -55,6 +55,7 @@ locals {
       dimensions  = { FunctionName = aws_lambda_function.fn["scanner"].function_name }
       statistic   = "Sum"
       extended    = null
+      periods     = 1
       period      = 300
       threshold   = 1
     }
@@ -65,6 +66,7 @@ locals {
       dimensions  = { FunctionName = aws_lambda_function.fn["api"].function_name }
       statistic   = "Sum"
       extended    = null
+      periods     = 1
       period      = 60
       threshold   = 5
     }
@@ -75,6 +77,7 @@ locals {
       dimensions  = { FunctionName = aws_lambda_function.fn["api"].function_name }
       statistic   = "Sum"
       extended    = null
+      periods     = 1
       period      = 60
       threshold   = 1
     }
@@ -85,6 +88,7 @@ locals {
       dimensions  = { ApiId = local.api_id }
       statistic   = "Sum"
       extended    = null
+      periods     = 1
       period      = 60
       threshold   = 5
     }
@@ -95,18 +99,20 @@ locals {
       dimensions  = { ApiId = local.api_id }
       statistic   = "Sum"
       extended    = null
+      periods     = 1
       period      = 60
       threshold   = 30
     }
     api-latency = {
-      description = "API p95 latency is above 1 second."
+      description = "API p95 latency stayed above 2.5 seconds for 15 minutes (single cold starts are ignored)."
       namespace   = "AWS/ApiGateway"
       metric      = "Latency"
       dimensions  = { ApiId = local.api_id }
       statistic   = null
       extended    = "p95"
       period      = 300
-      threshold   = 1000
+      periods     = 3
+      threshold   = 2500
     }
     forecast-over-budget = {
       description = "The forecast bill for this month is above the threshold."
@@ -115,6 +121,7 @@ locals {
       dimensions  = {}
       statistic   = "Maximum"
       extended    = null
+      periods     = 1
       period      = 86400
       threshold   = var.forecast_alarm_threshold
     }
@@ -132,7 +139,8 @@ resource "aws_cloudwatch_metric_alarm" "this" {
   statistic           = each.value.statistic
   extended_statistic  = each.value.extended
   period              = each.value.period
-  evaluation_periods  = 1
+  evaluation_periods  = each.value.periods
+  datapoints_to_alarm = each.value.periods
   threshold           = each.value.threshold
   comparison_operator = "GreaterThanOrEqualToThreshold"
   treat_missing_data  = "notBreaching"

@@ -21,7 +21,7 @@ locals {
     api = {
       handler = "api.handler"
       timeout = 10
-      memory  = 256
+      memory  = 512 # more memory = more CPU = faster cold starts
       env = {
         SCANNER_FUNCTION      = "${local.name}-scanner"
         REPORT_TOPIC_ARN      = aws_sns_topic.reports.arn
@@ -40,7 +40,7 @@ locals {
     web = {
       handler = "web.handler"
       timeout = 10
-      memory  = 256
+      memory  = 512
       env = {
         SITE_BUCKET = aws_s3_bucket.site.id
       }
