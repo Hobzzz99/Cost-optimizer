@@ -330,7 +330,7 @@ function Tips({ data, me, onSubscribe }) {
           <p>Every Sunday at 09:00 Cairo time: the forecast, the waste table total and these tips.</p>
         </div>
         {status === "subscribed" && <p className="state-ok"><I.Check size={16} /> {me.email} gets the weekly email.</p>}
-        {status === "pending" && <p className="state-warn"><I.Alert size={16} /> Confirm the AWS email sent to {me.email}, then refresh.</p>}
+        {status === "pending" && <p className="state-warn"><I.Alert size={16} /> Almost there: open the email “AWS Notification - Subscription Confirmation” sent to {me.email}, click Confirm subscription, then reload this page.</p>}
         {status === "none" && (
           <button className="btn btn-dark" onClick={onSubscribe}>
             <I.Mail size={16} /> Email me every week
