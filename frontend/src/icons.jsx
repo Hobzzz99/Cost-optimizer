@@ -28,4 +28,5 @@ export const Mail = (p) => <Icon {...p}><path d="M3 6h18v12H3z" /><path d="M3 7l
 export const Exit = (p) => <Icon {...p}><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" /></Icon>;
 export const Alert = (p) => <Icon {...p}><path d="M12 4l9 16H3z" /><path d="M12 10v4M12 17h.01" /></Icon>;
 export const Close = (p) => <Icon {...p}><path d="M6 6l12 12M18 6L6 18" /></Icon>;
+export const Lock = (p) => <Icon {...p}><rect x="5" y="11" width="14" height="9" rx="1.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></Icon>;
 export const Check = (p) => <Icon {...p}><path d="M5 12l5 5 9-10" /></Icon>;

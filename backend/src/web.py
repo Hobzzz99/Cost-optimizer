@@ -31,7 +31,7 @@ SECURITY_HEADERS = {
     "Content-Security-Policy": (
         "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
         "font-src 'self'; img-src 'self' data:; "
-        "connect-src 'self' https://*.amazoncognito.com; "
+        f"connect-src 'self' https://cognito-idp.{os.environ.get('AWS_REGION', 'eu-north-1')}.amazonaws.com; "
         "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
     ),
 }

@@ -1,4 +1,4 @@
-import { idToken, signIn } from "./auth.js";
+import { idToken, clearSession } from "./auth.js";
 
 export class ApiError extends Error {
   constructor(status, message) {
@@ -11,8 +11,8 @@ async function call(method, path) {
   if (import.meta.env.DEV && import.meta.env.VITE_MOCK === "1") return mock(method, path);
   const token = await idToken();
   if (!token) {
-    await signIn();
-    throw new ApiError(401, "Signing in…");
+    window.location.replace("/");
+    throw new ApiError(401, "Please sign in again.");
   }
   const res = await fetch(`/api${path}`, {
     method,
@@ -20,7 +20,8 @@ async function call(method, path) {
   });
   const body = await res.json().catch(() => ({}));
   if (res.status === 401) {
-    await signIn();
+    clearSession();
+    window.location.replace("/");
   }
   if (!res.ok) throw new ApiError(res.status, body.message || `Request failed (${res.status})`);
   return body;

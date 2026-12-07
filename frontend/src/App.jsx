@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError } from "./api.js";
-import { completeSignIn, idToken, signIn, signOut } from "./auth.js";
+import { idToken, signOut } from "./auth.js";
+import SignIn from "./signin.jsx";
 import { relativeTime, usd, num, withMovement, TYPE_LABELS } from "./format.js";
 import { ScoreBug, LeadBand, LeagueTable, MonthBars, DailyBars, ServiceTable } from "./components.jsx";
 import * as I from "./icons.jsx";
@@ -48,7 +49,6 @@ export default function App() {
   useEffect(() => {
     (async () => {
       try {
-        await completeSignIn();
         if (!(await idToken())) return setPhase("signedOut");
         setPhase("loading");
         await load();
@@ -113,7 +113,20 @@ export default function App() {
   }
 
   if (phase === "boot") return <Splash text="Loading" />;
-  if (phase === "signedOut") return <SignIn />;
+  if (phase === "signedOut")
+    return (
+      <SignIn
+        onDone={async () => {
+          setPhase("loading");
+          try {
+            await load();
+          } catch (e) {
+            setError(e.message);
+            setPhase("error");
+          }
+        }}
+      />
+    );
   if (phase === "error") return <Splash text={error} action={<button className="btn" onClick={() => location.reload()}>Try again</button>} />;
 
   const findings = data?.findings || [];
@@ -379,19 +392,6 @@ function NoScan({ isAdmin, onScan, scanning }) {
           <I.Refresh size={16} /> {scanning ? "Scanning…" : "Run the first scan"}
         </button>
       )}
-    </div>
-  );
-}
-
-function SignIn() {
-  return (
-    <div className="signin">
-      <div className="signin-card">
-        <p className="brand brand-dark">Cloud Cost <span>Optimizer</span></p>
-        <h1>Know what your AWS account will cost this month, and what to switch off.</h1>
-        <p className="muted">Sign in with the account your admin created for you.</p>
-        <button className="btn btn-lg" onClick={signIn}>Sign in</button>
-      </div>
     </div>
   );
 }

@@ -1,11 +1,16 @@
-// Sign-in with the Cognito hosted login page using the OAuth 2.0
-// authorization-code flow with PKCE. No client secret lives in the browser.
+// Sign-in against Amazon Cognito user pools, called directly from the browser
+// over HTTPS (no SDK). The app client is public: no secret lives in the page.
+//
+// Flows: USER_PASSWORD_AUTH, NEW_PASSWORD_REQUIRED (first sign-in with the
+// emailed temporary password), SOFTWARE_TOKEN_MFA (optional TOTP),
+// ForgotPassword / ConfirmForgotPassword, REFRESH_TOKEN_AUTH and RevokeToken.
 const TOKEN_KEY = "costopt.tokens";
-const VERIFIER_KEY = "costopt.pkce";
+const PREVIEW = import.meta.env.DEV && import.meta.env.VITE_MOCK === "1";
 
 let config = null;
 
 export async function loadConfig() {
+  if (PREVIEW) return { region: "eu-north-1", clientId: "preview" };
   if (!config) {
     const res = await fetch("/config.json", { cache: "no-store" });
     if (!res.ok) throw new Error("config.json is missing: deploy the infrastructure first.");
@@ -14,86 +19,126 @@ export async function loadConfig() {
   return config;
 }
 
-const redirectUri = () => `${window.location.origin}/`;
-
-function base64url(bytes) {
-  return btoa(String.fromCharCode(...new Uint8Array(bytes)))
-    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+export class AuthError extends Error {
+  constructor(code, message) {
+    super(message);
+    this.code = code;
+  }
 }
 
-async function challengeFor(verifier) {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
-  return base64url(digest);
-}
+const FRIENDLY = {
+  NotAuthorizedException: "Wrong email or password.",
+  UserNotFoundException: "Wrong email or password.",
+  PasswordResetRequiredException: "Your password must be reset. Use “Forgot password”.",
+  UserNotConfirmedException: "This account is not confirmed yet. Ask your admin.",
+  InvalidPasswordException: "That password is too weak: use at least 10 characters with upper and lower case letters and a number.",
+  CodeMismatchException: "That code is not right. Check the latest email or authenticator code.",
+  ExpiredCodeException: "That code has expired. Ask for a new one.",
+  LimitExceededException: "Too many attempts. Wait a few minutes and try again.",
+  TooManyRequestsException: "Too many attempts. Wait a few minutes and try again.",
+};
 
-export async function signIn() {
+async function cognito(action, body) {
   const cfg = await loadConfig();
-  const verifier = base64url(crypto.getRandomValues(new Uint8Array(32)));
-  const state = base64url(crypto.getRandomValues(new Uint8Array(16)));
-  sessionStorage.setItem(VERIFIER_KEY, JSON.stringify({ verifier, state }));
-  const params = new URLSearchParams({
-    response_type: "code",
-    client_id: cfg.clientId,
-    redirect_uri: redirectUri(),
-    scope: "openid email profile",
-    state,
-    code_challenge_method: "S256",
-    code_challenge: await challengeFor(verifier),
-  });
-  window.location.assign(`${cfg.cognitoDomain}/oauth2/authorize?${params}`);
-}
-
-export async function signOut() {
-  const cfg = await loadConfig();
-  sessionStorage.removeItem(TOKEN_KEY);
-  const params = new URLSearchParams({ client_id: cfg.clientId, logout_uri: redirectUri() });
-  window.location.assign(`${cfg.cognitoDomain}/logout?${params}`);
-}
-
-async function exchange(body) {
-  const cfg = await loadConfig();
-  const res = await fetch(`${cfg.cognitoDomain}/oauth2/token`, {
+  const res = await fetch(`https://cognito-idp.${cfg.region}.amazonaws.com/`, {
     method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ client_id: cfg.clientId, ...body }),
+    headers: {
+      "Content-Type": "application/x-amz-json-1.1",
+      "X-Amz-Target": `AWSCognitoIdentityProviderService.${action}`,
+    },
+    body: JSON.stringify({ ClientId: cfg.clientId, ...body }),
   });
-  if (!res.ok) throw new Error("Sign-in failed. Please try again.");
-  const t = await res.json();
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const code = (data.__type || "").split("#").pop();
+    throw new AuthError(code, FRIENDLY[code] || data.message || "Sign-in failed. Please try again.");
+  }
+  return data;
+}
+
+function save(result) {
   const saved = JSON.parse(sessionStorage.getItem(TOKEN_KEY) || "{}");
   const tokens = {
-    idToken: t.id_token,
-    refreshToken: t.refresh_token || saved.refreshToken,
-    expiresAt: Date.now() + (t.expires_in - 60) * 1000,
+    idToken: result.IdToken,
+    refreshToken: result.RefreshToken || saved.refreshToken,
+    expiresAt: Date.now() + (result.ExpiresIn - 60) * 1000,
   };
   sessionStorage.setItem(TOKEN_KEY, JSON.stringify(tokens));
-  return tokens;
 }
 
-// Called once on page load: finishes a redirect from Cognito if there is one.
-export async function completeSignIn() {
-  if (import.meta.env.DEV && import.meta.env.VITE_MOCK === "1") return;
-  const url = new URL(window.location.href);
-  const code = url.searchParams.get("code");
-  if (!code) return;
-  const saved = JSON.parse(sessionStorage.getItem(VERIFIER_KEY) || "{}");
-  sessionStorage.removeItem(VERIFIER_KEY);
-  window.history.replaceState({}, "", "/");
-  if (!saved.verifier || url.searchParams.get("state") !== saved.state) {
-    throw new Error("The sign-in link expired. Please sign in again.");
+// Returns { done: true } or { challenge, session, email } for the next step.
+function next(data, email) {
+  if (data.AuthenticationResult) {
+    save(data.AuthenticationResult);
+    return { done: true };
   }
-  await exchange({ grant_type: "authorization_code", code, redirect_uri: redirectUri(), code_verifier: saved.verifier });
+  return { challenge: data.ChallengeName, session: data.Session, email };
+}
+
+export async function signIn(email, password) {
+  if (PREVIEW) {
+    sessionStorage.setItem("costopt.preview", "1");
+    return { done: true };
+  }
+  const data = await cognito("InitiateAuth", {
+    AuthFlow: "USER_PASSWORD_AUTH",
+    AuthParameters: { USERNAME: email, PASSWORD: password },
+  });
+  return next(data, email);
+}
+
+export async function setNewPassword(step, newPassword) {
+  const data = await cognito("RespondToAuthChallenge", {
+    ChallengeName: "NEW_PASSWORD_REQUIRED",
+    Session: step.session,
+    ChallengeResponses: { USERNAME: step.email, NEW_PASSWORD: newPassword },
+  });
+  return next(data, step.email);
+}
+
+export async function sendMfaCode(step, code) {
+  const data = await cognito("RespondToAuthChallenge", {
+    ChallengeName: "SOFTWARE_TOKEN_MFA",
+    Session: step.session,
+    ChallengeResponses: { USERNAME: step.email, SOFTWARE_TOKEN_MFA_CODE: code },
+  });
+  return next(data, step.email);
+}
+
+export const forgotPassword = (email) => cognito("ForgotPassword", { Username: email });
+
+export const confirmForgotPassword = (email, code, password) =>
+  cognito("ConfirmForgotPassword", { Username: email, ConfirmationCode: code, Password: password });
+
+export async function signOut() {
+  const tokens = JSON.parse(sessionStorage.getItem(TOKEN_KEY) || "null");
+  sessionStorage.removeItem(TOKEN_KEY);
+  sessionStorage.removeItem("costopt.preview");
+  if (tokens?.refreshToken && !PREVIEW) {
+    await cognito("RevokeToken", { Token: tokens.refreshToken }).catch(() => {});
+  }
+  window.location.replace("/");
+}
+
+export function clearSession() {
+  sessionStorage.removeItem(TOKEN_KEY);
 }
 
 export async function idToken() {
-  if (import.meta.env.DEV && import.meta.env.VITE_MOCK === "1") return "preview";
+  if (PREVIEW) return sessionStorage.getItem("costopt.preview") ? "preview" : null;
   const tokens = JSON.parse(sessionStorage.getItem(TOKEN_KEY) || "null");
   if (!tokens) return null;
   if (Date.now() < tokens.expiresAt) return tokens.idToken;
   if (!tokens.refreshToken) return null;
   try {
-    return (await exchange({ grant_type: "refresh_token", refresh_token: tokens.refreshToken })).idToken;
+    const data = await cognito("InitiateAuth", {
+      AuthFlow: "REFRESH_TOKEN_AUTH",
+      AuthParameters: { REFRESH_TOKEN: tokens.refreshToken },
+    });
+    save(data.AuthenticationResult);
+    return data.AuthenticationResult.IdToken;
   } catch {
-    sessionStorage.removeItem(TOKEN_KEY);
+    clearSession();
     return null;
   }
 }
