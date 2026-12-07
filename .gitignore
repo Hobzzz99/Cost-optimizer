@@ -1,0 +1,26 @@
+# Terraform
+infra/.terraform/
+infra/.build/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+crash.log
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Load test output
+loadtest/results/
+
+# Secrets
+.env
+.env.*
+*.pem
+infra/.terraform.lock.hcl

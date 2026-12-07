@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T23:29:05+00:00",
+  "title": "Design System: Cloud Cost Optimizer",
+  "extensions": {
+    "colorMeta": {
+      "ecu-red": {
+        "role": "primary",
+        "displayName": "ECU Red",
+        "canonical": "#b3202a",
+        "oklch": "oklch(49.8% 0.181 24.0)",
+        "tonalRamp": [
+          "#180505",
+          "#4e0003",
+          "#860000",
+          "#ad1725",
+          "#d74647",
+          "#ff6e6b",
+          "#ffaca6",
+          "#ffe6e3"
+        ]
+      },
+      "ecu-red-deep": {
+        "role": "primary",
+        "displayName": "ECU Red Deep",
+        "canonical": "#8e1a22",
+        "oklch": "oklch(42.3% 0.150 23.5)",
+        "tonalRamp": [
+          "#160606",
+          "#48060b",
+          "#7c0013",
+          "#a12f32",
+          "#ca5553",
+          "#f47a76",
+          "#ffb2ad",
+          "#ffe7e5"
+        ]
+      },
+      "red-tint": {
+        "role": "primary",
+        "displayName": "Red Tint",
+        "canonical": "#f6e3e4",
+        "oklch": "oklch(93.1% 0.021 13.9)",
+        "tonalRamp": [
+          "#0d0a0b",
+          "#2a2122",
+          "#4a3b3c",
+          "#69595a",
+          "#8c7b7c",
+          "#b1a0a1",
+          "#d3c7c8",
+          "#f1eded"
+        ]
+      },
+      "signal-coral": {
+        "role": "primary",
+        "displayName": "Signal Coral",
+        "canonical": "#ff6b74",
+        "oklch": "oklch(71.3% 0.181 19.3)",
+        "tonalRamp": [
+          "#180506",
+          "#4e000b",
+          "#860013",
+          "#ac1631",
+          "#d64553",
+          "#ff6d76",
+          "#ffabac",
+          "#ffe5e5"
+        ]
+      },
+      "blush-on-red": {
+        "role": "primary",
+        "displayName": "Blush on Red",
+        "canonical": "#ffd9db",
+        "oklch": "oklch(91.8% 0.042 14.4)",
+        "tonalRamp": [
+          "#0f0a0a",
+          "#301f20",
+          "#543639",
+          "#745456",
+          "#987678",
+          "#be9a9c",
+          "#dcc4c5",
+          "#f4eced"
+        ]
+      },
+      "graphite": {
+        "role": "secondary",
+        "displayName": "Graphite",
+        "canonical": "#2b2e33",
+        "oklch": "oklch(30.0% 0.010 260.7)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#222427",
+          "#3d4045",
+          "#5a5e63",
+          "#7d8086",
+          "#a1a5ab",
+          "#c8cbcf",
+          "#eeeef0"
+        ]
+      },
+      "graphite-raised": {
+        "role": "secondary",
+        "displayName": "Graphite Raised",
+        "canonical": "#3a3e45",
+        "oklch": "oklch(36.3% 0.013 261.7)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#222428",
+          "#3c4047",
+          "#595e65",
+          "#7c8088",
+          "#a0a5ad",
+          "#c7cbd0",
+          "#edeef0"
+        ]
+      },
+      "steel": {
+        "role": "neutral",
+        "displayName": "Steel",
+        "canonical": "#6b7078",
+        "oklch": "oklch(54.4% 0.014 259.8)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#212428",
+          "#3b4047",
+          "#595e66",
+          "#7b8189",
+          "#a0a5ae",
+          "#c7cbd0",
+          "#edeef0"
+        ]
+      },
+      "steel-light": {
+        "role": "neutral",
+        "displayName": "Steel Light",
+        "canonical": "#b9bdc3",
+        "oklch": "oklch(79.7% 0.010 258.3)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#222427",
+          "#3d4045",
+          "#5a5e63",
+          "#7d8086",
+          "#a1a5ab",
+          "#c8cbce",
+          "#eeeef0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#23262b",
+        "oklch": "oklch(26.8% 0.010 260.7)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#222427",
+          "#3d4045",
+          "#5a5e64",
+          "#7d8087",
+          "#a1a5ab",
+          "#c8cbcf",
+          "#eeeef0"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#f4f4f2",
+        "oklch": "oklch(96.7% 0.003 106.4)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#40403e",
+          "#5e5e5c",
+          "#80807e",
+          "#a5a5a3",
+          "#cacac9",
+          "#eeeeee"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#e3e3df",
+        "oklch": "oklch(91.5% 0.005 106.5)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242422",
+          "#40403d",
+          "#5e5e5a",
+          "#80807d",
+          "#a5a5a1",
+          "#cbcbc8",
+          "#eeeeee"
+        ]
+      },
+      "row-rule": {
+        "role": "neutral",
+        "displayName": "Row Rule",
+        "canonical": "#ecece8",
+        "oklch": "oklch(94.2% 0.005 106.5)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242422",
+          "#40403d",
+          "#5e5e5a",
+          "#80807d",
+          "#a5a5a1",
+          "#cbcbc8",
+          "#eeeeee"
+        ]
+      },
+      "savings-green": {
+        "role": "tertiary",
+        "displayName": "Savings Green",
+        "canonical": "#1f7a45",
+        "oklch": "oklch(51.4% 0.118 153.0)",
+        "tonalRamp": [
+          "#040e07",
+          "#002e11",
+          "#00501e",
+          "#0e703c",
+          "#3e945d",
+          "#65ba81",
+          "#a5d9b3",
+          "#e3f3e7"
+        ]
+      },
+      "green-tint": {
+        "role": "tertiary",
+        "displayName": "Green Tint",
+        "canonical": "#e2f1e8",
+        "oklch": "oklch(94.4% 0.020 159.7)",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#1f2622",
+          "#37433c",
+          "#54615a",
+          "#77847c",
+          "#9ba9a0",
+          "#c4cdc8",
+          "#ecefed"
+        ]
+      },
+      "caution-amber": {
+        "role": "tertiary",
+        "displayName": "Caution Amber",
+        "canonical": "#8a5a00",
+        "oklch": "oklch(50.8% 0.108 73.3)",
+        "tonalRamp": [
+          "#110a03",
+          "#371d00",
+          "#613300",
+          "#815200",
+          "#a7752b",
+          "#cd9a53",
+          "#e6c499",
+          "#f8eddf"
+        ]
+      },
+      "amber-tint": {
+        "role": "tertiary",
+        "displayName": "Amber Tint",
+        "canonical": "#fbefd6",
+        "oklch": "oklch(95.5% 0.035 85.4)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#292317",
+          "#483f2a",
+          "#675c47",
+          "#8a7f69",
+          "#afa38c",
+          "#d1caba",
+          "#f1eee9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Lead band dollars-per-month figure; one per screen."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page title and score-bug figures, uppercase."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Table amounts, tip amounts and rank numerals."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section, subscribe and empty-state headings, uppercase."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text, tabular numerals on."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Row meta, footnotes, legends."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Table headers, chart month labels, bug sub-line; uppercase 0.1em."
+      },
+      "label-sm": {
+        "displayName": "Label Small",
+        "purpose": "Score-bug cell labels; uppercase 0.12em."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Severity tags and the New marker; uppercase."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 1px 3px rgba(43, 46, 51, 0.1)",
+        "purpose": "League table, service table, tips list, first-run panel."
+      },
+      {
+        "name": "button-lift",
+        "value": "0 1px 2px rgba(43, 46, 51, 0.25)",
+        "purpose": "Primary buttons."
+      },
+      {
+        "name": "score-bug",
+        "value": "0 2px 8px rgba(43, 46, 51, 0.12)",
+        "purpose": "The score bug strip."
+      },
+      {
+        "name": "lead-glow",
+        "value": "0 6px 18px rgba(142, 26, 34, 0.22)",
+        "purpose": "The red lead band, tinted with ECU Red Deep."
+      },
+      {
+        "name": "modal-lift",
+        "value": "0 20px 50px rgba(0, 0, 0, 0.35)",
+        "purpose": "Sign-in card on the graphite backdrop only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The FLIP re-rank easing (--ease)."
+      },
+      {
+        "name": "re-rank",
+        "value": "420ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "League rows slide from old to new position when order changes; skipped under reduced motion."
+      },
+      {
+        "name": "hover-fade",
+        "value": "0.2s",
+        "purpose": "Background/colour fade on buttons and nav links."
+      },
+      {
+        "name": "shimmer",
+        "value": "1.4s linear infinite",
+        "purpose": "Loading skeleton; stops under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1100px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      }
+    ],
+    "focus": {
+      "value": "2px solid #b3202a, offset 2px",
+      "onGraphite": "2px solid #ff6b74"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "ECU Red action, used for Scan now and Sign in.",
+      "html": "<button class=\"ds-btn\">Scan now</button>",
+      "css": ":host{--red:#b3202a;--red-deep:#8e1a22;--red-tint:#f6e3e4;--graphite:#2b2e33;--graphite-2:#3a3e45;--steel:#6b7078;--steel-light:#b9bdc3;--line:#e3e3df;--ground:#f4f4f2;--paper:#fff;--ink:#23262b;--green:#1f7a45;--green-tint:#e2f1e8;--amber:#8a5a00;--amber-tint:#fbefd6;--display:\"Barlow Condensed\",\"Arial Narrow\",sans-serif;--text:Barlow,system-ui,sans-serif;--radius:6px;} .ds-btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:var(--radius);padding:10px 18px;font:600 15px var(--text);cursor:pointer;box-shadow:0 1px 2px rgba(43,46,51,.25);transition:background .2s;white-space:nowrap}.ds-btn:hover{background:var(--red-deep)}.ds-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}.ds-btn:disabled{background:var(--steel);cursor:progress}"
+    },
+    {
+      "name": "Button on Graphite",
+      "kind": "button",
+      "refersTo": "button-on-graphite",
+      "description": "White button inside graphite panels (weekly email subscribe).",
+      "html": "<div class=\"ds-dark\"><button class=\"ds-btn-dark\">Email me weekly</button></div>",
+      "css": ":host{--red:#b3202a;--red-deep:#8e1a22;--red-tint:#f6e3e4;--graphite:#2b2e33;--graphite-2:#3a3e45;--steel:#6b7078;--steel-light:#b9bdc3;--line:#e3e3df;--ground:#f4f4f2;--paper:#fff;--ink:#23262b;--green:#1f7a45;--green-tint:#e2f1e8;--amber:#8a5a00;--amber-tint:#fbefd6;--display:\"Barlow Condensed\",\"Arial Narrow\",sans-serif;--text:Barlow,system-ui,sans-serif;--radius:6px;} .ds-dark{background:var(--graphite);padding:24px;border-radius:var(--radius)}.ds-btn-dark{background:#fff;color:var(--graphite);border:0;border-radius:var(--radius);padding:10px 18px;font:600 15px var(--text);cursor:pointer;transition:background .2s}.ds-btn-dark:hover{background:#e8e8e6}.ds-btn-dark:focus-visible{outline:2px solid #ff6b74;outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Hairline button on the rail (sign out).",
+      "html": "<div class=\"ds-dark\"><button class=\"ds-btn-ghost\">Sign out</button></div>",
+      "css": ":host{--red:#b3202a;--red-deep:#8e1a22;--red-tint:#f6e3e4;--graphite:#2b2e33;--graphite-2:#3a3e45;--steel:#6b7078;--steel-light:#b9bdc3;--line:#e3e3df;--ground:#f4f4f2;--paper:#fff;--ink:#23262b;--green:#1f7a45;--green-tint:#e2f1e8;--amber:#8a5a00;--amber-tint:#fbefd6;--display:\"Barlow Condensed\",\"Arial Narrow\",sans-serif;--text:Barlow,system-ui,sans-serif;--radius:6px;} .ds-dark{background:var(--graphite);padding:24px;border-radius:var(--radius)}.ds-btn-ghost{background:none;border:1px solid #50555d;color:#dcdee1;padding:6px 10px;border-radius:var(--radius);font:500 13px var(--text);cursor:pointer}.ds-btn-ghost:hover{border-color:var(--steel-light);color:#fff}.ds-btn-ghost:focus-visible{outline:2px solid #ff6b74;outline-offset:2px}"
+    },
+    {
+      "name": "Rail Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Graphite rail with brand mark; current page solid ECU Red.",
+      "html": "<aside class=\"ds-rail\"><a class=\"ds-brand\" href=\"#\">Cloud Cost <span>Optimizer</span></a><nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link\" aria-current=\"page\">Overview</a><a href=\"#\" class=\"ds-nav-link\">Waste table <span class=\"ds-count\">4</span></a><a href=\"#\" class=\"ds-nav-link\">Spend</a></nav></aside>",
+      "css": ":host{--red:#b3202a;--red-deep:#8e1a22;--red-tint:#f6e3e4;--graphite:#2b2e33;--graphite-2:#3a3e45;--steel:#6b7078;--steel-light:#b9bdc3;--line:#e3e3df;--ground:#f4f4f2;--paper:#fff;--ink:#23262b;--green:#1f7a45;--green-tint:#e2f1e8;--amber:#8a5a00;--amber-tint:#fbefd6;--display:\"Barlow Condensed\",\"Arial Narrow\",sans-serif;--text:Barlow,system-ui,sans-serif;--radius:6px;} .ds-rail{background:var(--graphite);padding:24px 16px;display:flex;flex-direction:column;gap:32px;width:228px}.ds-brand{font:700 24px/1 var(--display);color:#fff;text-decoration:none;text-transform:uppercase;padding:0 12px}.ds-brand span{color:#ff6b74;display:block}.ds-nav{display:grid;gap:2px}.ds-nav-link{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--radius);color:var(--steel-light);text-decoration:none;font:500 15px var(--text);transition:background .2s,color .2s}.ds-nav-link:hover{background:var(--graphite-2);color:#fff}.ds-nav-link[aria-current=page]{background:var(--red);color:#fff}.ds-nav-link:focus-visible{outline:2px solid #ff6b74;outline-offset:2px}.ds-count{margin-left:auto;font:600 14px/1 var(--display);background:rgba(255,255,255,.14);padding:3px 7px;border-radius:10px}"
+    },
+    {
+      "name": "Filter Select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Native select with a drawn chevron, label above.",
+      "html": "<label class=\"ds-field\">Severity<select class=\"ds-select\"><option>All severities</option><option>High</option></select></label>",
+      "css": ":host{--red:#b3202a;--red-deep:#8e1a22;--red-tint:#f6e3e4;--graphite:#2b2e33;--graphite-2:#3a3e45;--steel:#6b7078;--steel-light:#b9bdc3;--line:#e3e3df;--ground:#f4f4f2;--paper:#fff;--ink:#23262b;--green:#1f7a45;--green-tint:#e2f1e8;--amber:#8a5a00;--amber-tint:#fbefd6;--display:\"Barlow Condensed\",\"Arial Narrow\",sans-serif;--text:Barlow,system-ui,sans-serif;--radius:6px;} .ds-field{display:grid;gap:4px;font:600 13px var(--text);color:var(--steel)}.ds-select{font:500 15px var(--text);color:var(--ink);padding:8px 32px 8px 10px;border:1px solid #cfd0cc;border-radius:var(--radius);background:#fff url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232b2e33' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\") no-repeat right 10px center;appearance:none;min-width:180px}.ds-select:focus-visible{outline:2px solid var(--red);outline-offset:2px}"
+    },
+    {
+      "name": "Severity Tags",
+      "kind": "chip",
+      "refersTo": "severity-high",
+      "description": "Word plus colour severity, never colour alone.",
+      "html": "<span class=\"ds-sev ds-sev-high\">High</span> <span class=\"ds-sev ds-sev-medium\">Medium</span> <span class=\"ds-sev ds-sev-low\">Low</span> <span class=\"ds-sev ds-new\">New</span>",
+      "css": ":host{--red:#b3202a;--red-deep:#8e1a22;--red-tint:#f6e3e4;--graphite:#2b2e33;--graphite-2:#3a3e45;--steel:#6b7078;--steel-light:#b9bdc3;--line:#e3e3df;--ground:#f4f4f2;--paper:#fff;--ink:#23262b;--green:#1f7a45;--green-tint:#e2f1e8;--amber:#8a5a00;--amber-tint:#fbefd6;--display:\"Barlow Condensed\",\"Arial Narrow\",sans-serif;--text:Barlow,system-ui,sans-serif;--radius:6px;} .ds-sev{font:600 11px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;display:inline-block}.ds-sev-high{background:var(--red);color:#fff}.ds-sev-medium,.ds-new{background:var(--red-tint);color:var(--red-deep)}.ds-sev-low{background:#ebebe8;color:var(--graphite)}"
+    },
+    {
+      "name": "Score Bug",
+      "kind": "custom",
+      "refersTo": "score-bug-cell",
+      "description": "The month kept like a match clock: red day cell, graphite figure cells, white progress strip.",
+      "html": "<section class=\"ds-bug\"><div class=\"ds-clock\"><span class=\"ds-lbl\">Day</span><span class=\"ds-fig\">7<span class=\"ds-of\">/31</span></span></div><div class=\"ds-cell\"><span class=\"ds-lbl\">Spent</span><span class=\"ds-fig\">$41.20</span></div><div class=\"ds-cell\"><span class=\"ds-lbl\">Forecast <em>est.</em></span><span class=\"ds-fig\">$182.45</span></div><div class=\"ds-prog\"><span class=\"ds-note\">Forecast 12% above last month</span><div class=\"ds-track\"><span style=\"width:23%\"></span></div><span class=\"ds-sub\">23% of the month gone</span></div></section>",
+      "css": ":host{--red:#b3202a;--red-deep:#8e1a22;--red-tint:#f6e3e4;--graphite:#2b2e33;--graphite-2:#3a3e45;--steel:#6b7078;--steel-light:#b9bdc3;--line:#e3e3df;--ground:#f4f4f2;--paper:#fff;--ink:#23262b;--green:#1f7a45;--green-tint:#e2f1e8;--amber:#8a5a00;--amber-tint:#fbefd6;--display:\"Barlow Condensed\",\"Arial Narrow\",sans-serif;--text:Barlow,system-ui,sans-serif;--radius:6px;} .ds-bug{display:grid;grid-template-columns:auto auto auto 1fr;border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 8px rgba(43,46,51,.12)}.ds-clock,.ds-cell{display:grid;align-content:center;padding:12px 24px;gap:2px;color:#fff}.ds-clock{background:var(--red)}.ds-cell{background:var(--graphite);border-left:1px solid #44484f}.ds-lbl{font:500 12px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:#c6c9ce}.ds-clock .ds-lbl{color:#ffd9db}.ds-lbl em{font-style:normal;color:#ffb3b8;letter-spacing:.04em;text-transform:none}.ds-fig{font:700 34px/1 var(--display);font-variant-numeric:tabular-nums}.ds-of{font-size:22px;color:#ffd9db}.ds-prog{background:#fff;display:grid;align-content:center;gap:6px;padding:12px 24px;border:1px solid var(--line);border-left:0}.ds-note{font:600 17px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;color:var(--red)}.ds-track{height:8px;background:#e6e6e2;border-radius:4px;overflow:hidden}.ds-track span{display:block;height:100%;background:var(--graphite);border-radius:4px}.ds-sub{font:600 14px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--steel)}"
+    },
+    {
+      "name": "Lead Band",
+      "kind": "card",
+      "refersTo": "lead-band",
+      "description": "The single biggest saving on its own solid ECU Red band.",
+      "html": "<section class=\"ds-lead\"><div><h2>Biggest saving: idle NAT gateway</h2><p class=\"ds-lead-d\">Delete the NAT gateway if nothing routes through it.</p><p class=\"ds-lead-m\">Idle NAT gateway · us-east-1 · nat-0a1b</p></div><div class=\"ds-lead-a\"><span class=\"ds-lead-f\">$32.85</span><span class=\"ds-lead-u\">per month</span></div></section>",
+      "css": ":host{--red:#b3202a;--red-deep:#8e1a22;--red-tint:#f6e3e4;--graphite:#2b2e33;--graphite-2:#3a3e45;--steel:#6b7078;--steel-light:#b9bdc3;--line:#e3e3df;--ground:#f4f4f2;--paper:#fff;--ink:#23262b;--green:#1f7a45;--green-tint:#e2f1e8;--amber:#8a5a00;--amber-tint:#fbefd6;--display:\"Barlow Condensed\",\"Arial Narrow\",sans-serif;--text:Barlow,system-ui,sans-serif;--radius:6px;} .ds-lead{display:flex;justify-content:space-between;align-items:center;gap:24px;background:var(--red);color:#fff;border-radius:var(--radius);padding:24px 32px;box-shadow:0 6px 18px rgba(142,26,34,.22)}.ds-lead h2{font:700 30px/1.1 var(--display);margin:0 0 8px}.ds-lead-d{color:#ffe9ea;margin:0;font:400 15px/1.5 var(--text)}.ds-lead-m{margin:8px 0 0;font:400 14px var(--text);color:#ffd9db}.ds-lead-a{display:grid;justify-items:end;flex-shrink:0}.ds-lead-f{font:700 52px/1 var(--display)}.ds-lead-u{font:600 14px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#ffd9db}"
+    },
+    {
+      "name": "League Table",
+      "kind": "custom",
+      "refersTo": "league-row",
+      "description": "Ranked waste with movement, severity, next action and a shared-scale value bar.",
+      "html": "<table class=\"ds-league\"><thead><tr><th><button class=\"ds-th\">#</button></th><th><button class=\"ds-th\">Resource</button></th><th>Next action</th><th class=\"ds-num\"><button class=\"ds-th\">$ / month</button></th></tr></thead><tbody><tr><td><span class=\"ds-rank\">1</span> <svg class=\"ds-up\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"Moved up\"><path d=\"M6 15l6-6 6 6\"/></svg></td><td><b>nat-prod</b><br><span class=\"ds-tag\">High</span></td><td>Delete the gateway</td><td class=\"ds-num\"><span class=\"ds-amt\">32.85</span><span class=\"ds-vbar\"><span style=\"width:100%\"></span></span></td></tr><tr><td><span class=\"ds-rank\">2</span> <svg class=\"ds-down\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"Moved down\"><path d=\"M6 9l6 6 6-6\"/></svg></td><td><b>vol-0f3</b><br><span class=\"ds-tag ds-tag-m\">Medium</span></td><td>Snapshot, then delete</td><td class=\"ds-num\"><span class=\"ds-amt\">8.00</span><span class=\"ds-vbar\"><span style=\"width:24%\"></span></span></td></tr></tbody></table>",
+      "css": ":host{--red:#b3202a;--red-deep:#8e1a22;--red-tint:#f6e3e4;--graphite:#2b2e33;--graphite-2:#3a3e45;--steel:#6b7078;--steel-light:#b9bdc3;--line:#e3e3df;--ground:#f4f4f2;--paper:#fff;--ink:#23262b;--green:#1f7a45;--green-tint:#e2f1e8;--amber:#8a5a00;--amber-tint:#fbefd6;--display:\"Barlow Condensed\",\"Arial Narrow\",sans-serif;--text:Barlow,system-ui,sans-serif;--radius:6px;} .ds-league{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 1px 3px rgba(43,46,51,.1);font:400 15px/1.5 var(--text);color:var(--ink);font-variant-numeric:tabular-nums}.ds-league th{background:var(--graphite);color:#fff;font:600 14px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:12px 14px}.ds-league th:has(button){padding:0}.ds-th{all:unset;display:block;width:100%;box-sizing:border-box;padding:12px 14px;cursor:pointer}.ds-num .ds-th{text-align:right}.ds-th:hover{background:var(--graphite-2)}.ds-th:focus-visible{outline:2px solid #ff6b74;outline-offset:-2px}.ds-league td{padding:14px;border-bottom:1px solid #ecece8;vertical-align:top}.ds-league tbody tr:hover{background:#fafaf8}.ds-num{text-align:right;width:200px}.ds-rank{font:700 28px/1 var(--display);color:var(--graphite);vertical-align:middle}.ds-up{color:var(--red);vertical-align:middle}.ds-down{color:var(--green);vertical-align:middle}.ds-tag{font:600 11px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;background:var(--red);color:#fff}.ds-tag-m{background:var(--red-tint);color:var(--red-deep)}.ds-amt{display:block;font:700 26px/1 var(--display);color:var(--graphite)}.ds-vbar{display:block;height:6px;background:#efefec;border-radius:3px;margin-top:8px;overflow:hidden}.ds-vbar span{display:block;height:100%;background:var(--red);border-radius:3px;margin-left:auto}"
+    },
+    {
+      "name": "Notice",
+      "kind": "custom",
+      "refersTo": "notice-ok",
+      "description": "Inline status strip: green ok, amber warn, red error.",
+      "html": "<div class=\"ds-notice ds-ok\">Scan started. Results in about a minute.</div><div class=\"ds-notice ds-warn\">Partial scan: 1 region failed.</div><div class=\"ds-notice ds-err\">Could not start the scan.</div>",
+      "css": ":host{--red:#b3202a;--red-deep:#8e1a22;--red-tint:#f6e3e4;--graphite:#2b2e33;--graphite-2:#3a3e45;--steel:#6b7078;--steel-light:#b9bdc3;--line:#e3e3df;--ground:#f4f4f2;--paper:#fff;--ink:#23262b;--green:#1f7a45;--green-tint:#e2f1e8;--amber:#8a5a00;--amber-tint:#fbefd6;--display:\"Barlow Condensed\",\"Arial Narrow\",sans-serif;--text:Barlow,system-ui,sans-serif;--radius:6px;} .ds-notice{display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:var(--radius);border:1px solid;font:500 15px var(--text);margin-bottom:8px}.ds-ok{background:var(--green-tint);border-color:#b9dcc6;color:var(--green)}.ds-warn{background:var(--amber-tint);border-color:#ecd29b;color:var(--amber)}.ds-err{background:var(--red-tint);border-color:#e7b9bc;color:var(--red-deep)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The League Table",
+    "overview": "**Creative North Star: \"The League Table\"**\n\nThe dashboard is dressed as a sports broadcast graphics package. The month is a match in progress, kept on a score bug: a red clock cell (\"DAY 7/31\") welded to graphite cells for spent, forecast and last month, then a white strip with the month-progress bar and a plain verdict on the forecast. Wasted resources are the standings: a ranked table with position numbers, movement chevrons, a severity tag, one plain next action per row, and a value bar plus dollars per month. The single biggest saving gets its own solid ECU-red band above the table, the way a broadcast leads with the headline result.\n\nDensity is operational, not decorative. Everything sits on an off-white ground in a left graphite rail plus main column; panels are white sheets with a whisper of shadow. Condensed, uppercase Barlow Condensed carries every figure and every header like on-screen graphics; Barlow carries the reading text. Figures are tabular and right-aligned to the cent. Colour is spent with intent: ECU red means money at risk or the active state, green means savings or a rank drop, graphite means structure.\n\nMotion is one orchestrated event: after a scan or re-sort, table rows re-rank with a short FLIP slide (420ms, expo-out). Everything else is still apart from short colour fades on hover.",
+    "keyCharacteristics": [
+      "Graphite rail and score bug; ECU red for money at risk and the active state; green only for savings and rank drops.",
+      "Barlow Condensed 700 in broadcast caps for figures and headers; Barlow for prose.",
+      "Tabular figures, right-aligned, on one shared value-bar scale per table.",
+      "Biggest saving leads on its own red band.",
+      "One animation: the FLIP re-rank."
+    ],
+    "rules": [
+      {
+        "name": "The Money-At-Risk Rule",
+        "body": "ECU Red marks money at risk or where you are. It is never used for decoration, and it is never used for good news.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Means Saved Rule",
+        "body": "Green appears only for savings, rank drops and confirmed success. A row moving up the waste table is red, because it now costs more.",
+        "section": "colors"
+      },
+      {
+        "name": "The Colour Plus Word Rule",
+        "body": "Severity and movement are never colour alone: tags carry the word (HIGH / MEDIUM / LOW), chevrons carry an accessible label.",
+        "section": "colors"
+      },
+      {
+        "name": "The Broadcast Caps Rule",
+        "body": "Figures and headers speak in Barlow Condensed; sentences speak in Barlow. Never set a paragraph in the condensed face, never set a figure in the text face.",
+        "section": "typography"
+      },
+      {
+        "name": "The To-The-Cent Rule",
+        "body": "Money is tabular, right-aligned and shown to the cent in its column; unknown values show \"?\" rather than a guess.",
+        "section": "typography"
+      },
+      {
+        "name": "The Still Surface Rule",
+        "body": "Shadows are fixed at rest and never change on hover. Hover is a colour change.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the month in the score bug: clock, spent, forecast, last month and progress in one welded strip.",
+      "**Do** lead with the single biggest saving on its own ECU Red (#b3202a) band.",
+      "**Do** set every figure in Barlow Condensed 700 with tabular numerals, right-aligned, and draw every value bar in a table on one shared scale.",
+      "**Do** give every finding row one plain next action and a dollar value, or \"?\" when the price is unknown.",
+      "**Do** pair every colour signal with a word or accessible label (severity tags, chevron labels).",
+      "**Do** keep the FLIP re-rank as the one choreographed motion, and honour `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "**Don't** use ECU Red for good news, or green for anything but savings, rank drops and success.",
+      "**Don't** set sentences in Barlow Condensed or figures in Barlow.",
+      "**Don't** replace the score bug and league table with a row of same-size KPI cards over a generic chart.",
+      "**Don't** add shadows that grow on hover, or animate anything beyond the re-rank, short hover colour fades and the loading shimmer.",
+      "**Don't** show figures that did not come from the API; empty states say so plainly."
+    ]
+  }
+}
